@@ -1,0 +1,22 @@
+services:
+  reddit-bot:
+    build: .
+    container_name: reddit-bot
+    ports:
+      - "8000:8000"  
+    env_file:
+      - .env  
+    volumes:
+      - .:/app  
+    environment:
+      - PUID=1000
+      - PGID=1000
+    entrypoint: tail 
+    command: -f /dev/null 
+    restart: unless-stopped
+    networks:
+      - reddit-net  
+
+networks:
+  reddit-net:
+    driver: bridge
