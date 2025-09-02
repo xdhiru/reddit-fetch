@@ -1,7 +1,7 @@
 services:
-  reddit-bot:
+  reddit-fetch:
     build: .
-    container_name: reddit-bot
+    container_name: reddit-fetch
     ports:
       - "8000:8000"  
     env_file:
